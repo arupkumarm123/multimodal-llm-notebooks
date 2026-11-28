@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 and 04 are built. The core path (02, 03, 05, 06, 07) is next, in the order Arup chose.
+**Status:** modules 01, 02, 03 and 04 are built. Next on the core path: 05, 06, 07.
 
 ## Design rules for every notebook
 
@@ -64,11 +64,11 @@ Notebooks:
 * The bottom-up route is called "safe" in the lecture, but it is safe only if the baseline is run fairly. Under-tuned baselines are the most common way bottom-up papers overstate a gain, so `01-04` tunes the baseline with the same budget as the fix.
 * `01-06` presents each dataset constructively: what it is good for and how to start using it. The real datasets are too large to train on here, so the toy world stands in for them in the hands-on notebooks.
 
-### 02 · Heterogeneity (session 2.2) · core
+### 02 · Heterogeneity (session 2.2) · core · ✅ built
 * `02-01` Dimensions of heterogeneity: element type, structure, noise, relevance, measured on the toy world's modalities.
 * `02-02` Inductive biases by data type: an MLP vs a CNN on shifted images (translation equivariance), Deep Sets on point sets (permutation invariance), message passing on a small graph.
 
-### 03 · Sequences and attention (session 2.2) · core
+### 03 · Sequences and attention (session 2.2) · core · ✅ built
 * `03-01` Attention from scratch: additive (Bahdanau) vs dot-product attention, visualised alignment matrices on a toy translation task.
 * `03-02` A tiny transformer and a tiny ViT: patches as tokens, what positional embeddings buy you, attention maps.
 
