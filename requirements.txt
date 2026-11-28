@@ -1,0 +1,5 @@
+# Fusion track (notebooks/fusion): CPU only, no downloads, each notebook runs in under ~1 minute.
+numpy>=1.26
+matplotlib>=3.8
+torch>=2.2
+jupyter
