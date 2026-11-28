@@ -27,7 +27,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |
 | **05 Alignment** | 4.2 | ✅ built (4 notebooks) |
 | **06 Large multimodal models** | 5.1, 5.2 | ✅ built (5 notebooks) |
-| 07 Multimodal generation | 6.1, 6.2 | proposed |
+| **07 Multimodal generation** | 6.1, 6.2 | ✅ built (4 notebooks) |
 | 08 Reasoning, RL, explainability | 9.1, 9.2 | proposed |
 | 09 Interactive agents | 10.1, 12.2 | proposed |
 | 10 Cross-modal transfer | 10.2 | proposed |
@@ -93,6 +93,15 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 04 | [Mixture of experts and quantisation](course/06-large-multimodal-models/04_efficiency_moe_and_quantisation.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/04_efficiency_moe_and_quantisation.ipynb) | MoE beats dense at equal compute; routing collapses without a balancing loss; one outlier filter breaks per-tensor 4-bit quantisation | ~1 min |
 | 05 | [Modality imbalance](course/06-large-multimodal-models/05_modality_imbalance.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/05_modality_imbalance.ipynb) | the faster modality starves the other encoder; modality dropout, auxiliary losses and gradient modulation compared over 3 seeds | ~1 min |
 
+### Module 07 · Multimodal generation (built)
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [VAE: reconstruction vs KL](course/07-generation/01_vae_reconstruction_vs_kl.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/07-generation/01_vae_reconstruction_vs_kl.ipynb) | β sweep on a ring of 8 blobs: good autoencoder vs good generator vs posterior collapse; the KL settles near log 8 | ~1.5 min |
+| 02 | [Diffusion (DDPM) from scratch](course/07-generation/02_diffusion_from_scratch.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/07-generation/02_diffusion_from_scratch.ipynb) | forward noising, ε-prediction, DDPM vs DDIM by step count; the cosine schedule breaks few-step DDIM until x₀ is clipped | ~45 s |
+| 03 | [Flow matching](course/07-generation/03_flow_matching.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/07-generation/03_flow_matching.ipynb) | velocity regression and Euler sampling vs DDIM at equal steps; curved paths, and one reflow making 1-step sampling work | ~1 min |
+| 04 | [Text-to-image with classifier-free guidance](course/07-generation/04_text_conditioned_generation_cfg.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/07-generation/04_text_conditioned_generation_cfg.ipynb) | prompt-conditioned 12×12 generator; guidance scale vs prompt accuracy, size/position diversity and saturation | ~4 min |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -111,6 +120,7 @@ course/
   04-fusion/                         built
   05-alignment/                      built
   06-large-multimodal-models/        built
+  07-generation/                     built
 requirements.txt
 ```
 

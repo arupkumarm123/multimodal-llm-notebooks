@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 06 are built. Next on the core path: 07.
+**Status:** modules 01 to 07 are built, which completes the core path. Next: the `04` additions, then 08, 09, 10 and 12, with 11 last.
 
 ## Design rules for every notebook
 
@@ -90,10 +90,10 @@ Notebooks:
 * `06-05` Modality imbalance: the faster-learned modality starves the other encoder; modality dropout, unimodal auxiliary losses and OGM-GE-style gradient modulation over 3 seeds.
 
 ### 07 · Multimodal generation (sessions 6.1, 6.2) · core
-* `07-01` VAEs on 2-D data: the reconstruction vs KL trade-off made visible.
-* `07-02` Diffusion (DDPM) from scratch on 2-D point clouds; the noise schedule and sampling steps.
-* `07-03` Flow matching from scratch, and how it relates to diffusion (same 2-D data, side by side).
-* `07-04` Conditional generation: text-conditioned toy images with classifier-free guidance, and what guidance scale trades away.
+* `07-01` VAEs on 2-D data: the reconstruction vs KL trade-off over a β sweep, from a faithful autoencoder that generates badly to posterior collapse.
+* `07-02` Diffusion (DDPM) from scratch on 2-D data: linear vs cosine schedules, ancestral DDPM vs few-step DDIM, and why clipping the predicted x₀ matters.
+* `07-03` Flow matching from scratch, side by side with diffusion at equal step counts, plus one round of reflow (rectified flow) for straight paths.
+* `07-04` Text-conditioned toy images with classifier-free guidance: what the guidance scale trades between prompt adherence, diversity and saturation.
 
 ### 08 · Reasoning, RL and explainability (sessions 9.1, 9.2) · depth
 * `08-01` Learning from preferences: a reward model from pairwise comparisons, then RLHF vs DPO on a toy policy.
