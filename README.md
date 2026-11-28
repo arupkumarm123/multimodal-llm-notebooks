@@ -25,7 +25,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **02 Heterogeneity** | 2.2 | ✅ built (2 notebooks) |
 | **03 Sequences and attention** | 2.2 | ✅ built (2 notebooks) |
 | **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |
-| 05 Alignment | 4.2 | proposed |
+| **05 Alignment** | 4.2 | ✅ built (4 notebooks) |
 | 06 Large multimodal models | 5.1, 5.2 | proposed |
 | 07 Multimodal generation | 6.1, 6.2 | proposed |
 | 08 Reasoning, RL, explainability | 9.1, 9.2 | proposed |
@@ -74,6 +74,15 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 05 | [Low-rank tensor fusion and LoRA](course/04-fusion/05_low_rank_tensor_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/05_low_rank_tensor_fusion.ipynb) | rank-`r` factorisation without building the tensor | numeric proof of the identity; error vs rank on rank-3 and full-rank targets; SVD spectra; LoRA toy | ~55 s |
 | 06 | [Gated and shifting fusion](course/04-fusion/06_gated_and_shifting_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/06_gated_and_shifting_fusion.ipynb) | data-dependent weights; language-primary fusion | gates that switch off a broken sensor; "wow" shifted by facial expression; the β trade-off under a noisy camera | ~20 s |
 
+### Module 05 · Alignment (built)
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [Contrastive learning from scratch](course/05-alignment/01_contrastive_learning_from_scratch.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/05-alignment/01_contrastive_learning_from_scratch.ipynb) | CLIP loss written out; temperature and batch-size sweeps; zero-shot prompts vs prompt ensembles; a held-out combination composes, correlated colour and shape do not | ~1.5 min |
+| 02 | [What alignment keeps](course/05-alignment/02_good_views_shared_vs_unique.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/05-alignment/02_good_views_shared_vs_unique.ipynb) | probes show image–signal alignment drops colour (unique to the image) under capacity pressure; a self-supervised term brings it back | ~3 min |
+| 03 | [Attribute binding and hard negatives](course/05-alignment/03_binding_and_hard_negatives.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/05-alignment/03_binding_and_hard_negatives.ipynb) | bag of words is exactly at chance on colour/shape swaps; the "needs hard negatives" hypothesis is tested and fails in the toy; hard negatives help only the swap type they were built from | ~4 min |
+| 04 | [Representation similarity](course/05-alignment/04_representation_similarity.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/05-alignment/04_representation_similarity.ipynb) | CKA and mutual k-NN with their chance levels; the two metrics disagree; cross-modal "convergence" appears exactly where supervision is shared | ~30 s |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -90,6 +99,7 @@ course/
   02-heterogeneity/                  built
   03-sequences-attention/            built
   04-fusion/                         built
+  05-alignment/                      built
 requirements.txt
 ```
 

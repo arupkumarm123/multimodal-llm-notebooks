@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01, 02, 03 and 04 are built. Next on the core path: 05, 06, 07.
+**Status:** modules 01, 02, 03, 04 and 05 are built. Next on the core path: 06, 07.
 
 ## Design rules for every notebook
 
@@ -77,10 +77,10 @@ Notebooks:
 * *Proposed additions:* `04-07` Measuring interactions: a discrete PID estimate on toy data, and the "does my model actually use cross-modal interactions?" projection test (EMAP). `04-08` Early-fusion foundation models in miniature: one token stream for image and text tokens (Chameleon-style) vs modality-specific experts (MoMa-style).
 
 ### 05 · Alignment (session 4.2) · core
-* `05-01` Contrastive learning from scratch: InfoNCE / CLIP loss on the toy world, temperature, batch size, zero-shot classification and retrieval.
-* `05-02` What makes good views: shared vs nuisance information between modalities (InfoMin) and when contrastive alignment throws away what you need.
-* `05-03` The bag-of-words failure: show a contrastive model that cannot tell "red square left of blue circle" from the reverse, and the hard-negative fix.
-* `05-04` Do independently trained models converge? Measuring representation similarity (CKA, mutual nearest neighbours) between separately trained image and text encoders (Platonic representation hypothesis).
+* `05-01` Contrastive learning from scratch: InfoNCE / CLIP loss on the toy world, temperature, batch size, zero-shot classification with prompt ensembles, and compositional generalisation (a held-out combination composes; correlated attributes do not).
+* `05-02` What alignment keeps: cross-modal contrastive learning rewards only shared information and drops unique information under capacity pressure; a within-modality (augmentation) term keeps it.
+* `05-03` Attribute binding: bag-of-words is at chance on colour/shape swap tests. The "it needs hard negatives" explanation is tested as a hypothesis (it fails in the toy: an order-aware encoder binds anyway), and hard negatives help only the swap type they were built from.
+* `05-04` Representation similarity: CKA and mutual k-NN with chance levels and controls; a toy test of the Platonic representation hypothesis where similarity tracks shared supervision.
 
 ### 06 · Large multimodal models (sessions 5.1, 5.2) · core
 * `06-01` Scaling laws in miniature: fit a Chinchilla-style loss curve from small runs and see how unreliable extrapolation is.
