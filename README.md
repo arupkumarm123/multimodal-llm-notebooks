@@ -7,7 +7,7 @@ A hands-on path from the basics of combining modalities to how modern multimodal
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-jupyter lab notebooks/
+jupyter lab course/
 ```
 
 Or open any notebook in Google Colab (File → Open notebook → GitHub). Every module is designed to need nothing beyond `numpy`, `matplotlib` and `torch`, run on CPU, and download no data (optional cells that use real pretrained models are marked).
