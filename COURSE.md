@@ -1,0 +1,133 @@
+# Course outline (proposal)
+
+A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almost) Anything", Spring 2026** (Paul Liang et al., [course site](https://mit-mi.github.io/mmai-course/spring2026/), [schedule](https://mit-mi.github.io/mmai-course/spring2026/schedule/)).
+
+This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
+
+**Status:** modules 01 and 04 are built. The core path (02, 03, 05, 06, 07) is next, in the order Arup chose.
+
+## Design rules for every notebook
+
+1. **Runs on CPU in about a minute or two, with no downloads, and opens directly in Google Colab** (shared code is embedded in the first cell). Synthetic or tiny procedurally generated data (shapes, toy sentences, 2-D point clouds, simulated sensors). Where a real pretrained model would make the point better, it goes in an *optional* cell at the end that is skipped if offline.
+2. **Every claim gets a plot or a number** the notebook itself produced.
+3. **Ends with "Critical notes"** that test the lecture's claims against the notebook's own results and say where toy evidence stops, plus exercises.
+4. **Executed end to end before it is committed.** Any text that the results contradict is rewritten.
+
+## Lecture → module map
+
+| MIT session | Topic | Module | Video? |
+|---|---|---|---|
+| 1.1 | Course intro, core challenges | 01 | yes |
+| 1.2 | Research tasks and datasets, intro to AI research | 01 | yes (transcript used) |
+| 2.1 | AI / PyTorch tutorial | 00 | no |
+| 2.2 | Data and heterogeneity, architectures | 02, 03 | yes |
+| 3.2 + 4.1 | Multimodal fusion, higher-order interactions | **04 (built)** | 4.1 yes |
+| 4.2 | Multimodal alignment | 05 | yes |
+| 5.1 + 5.2 | Large multimodal models, MLLM tutorial | 06 | 5.1 yes |
+| 6.1 + 6.2 | Multimodal generation, diffusion and flows | 07 | yes |
+| 9.1 + 9.2 | Multimodal reasoning (RL), explainability | 08 | 9.1 yes |
+| 10.1 + 12.2 | Multimodal interaction, agents, agent tutorial | 09 | 10.1 yes |
+| 10.2 | Cross-modal transfer | 10 | yes |
+| 11.1, 11.2, 12.1, 13.1, 13.2 | Manufacturing, design, prescriptive modeling, cities, transportation | 11 (applications) | **no** |
+| 14.1 | Self-evolving AI | 12 | yes |
+| 14.2 | AI for new senses | 12 | yes |
+| 7.x, 8.x, 15.1 | Midterm, break, project presentations | (not covered) | n/a |
+
+## Modules
+
+Priority tags: **core** = central to understanding multimodal LLMs; **depth** = valuable but can come later; **optional** = thin source material or far from the core.
+
+### 00 · Training toolkit (session 2.1) · optional
+* `00-01` A training recipe in practice: overfit one batch, learning-rate sweeps, loss-curve pathologies (Karpathy's recipe, on a toy task).
+
+### 01 · Core challenges, research method and datasets (sessions 1.1, 1.2) · core · ✅ built
+
+Expanded at Arup's request into a deeper dive on datasets and on bottom-up vs top-down research. Checked against the session 1.2 transcript ("Multimodal Research Tasks"): research method at 4:33–15:10, datasets from 15:18.
+
+**What the lecture means by the two routes** (an earlier draft of this outline had them partly reversed):
+* **Bottom-up discovery:** start from what the field does today. Run the state of the art on a dataset or application you care about, find where it fails, fix that limitation. Safer and nearly guaranteed to make progress, but often incremental.
+* **Top-down research:** start from a bigger vision of where the field is going, then break it into achievable steps. Favours bigger ideas, but is riskier and can drift away from what anyone needs.
+
+Notebooks:
+* `01-01` **The six core challenges** (representation, alignment, reasoning, generation, transference, quantification), each as a 10-line toy demo.
+* `01-02` **Modalities as elements, and the shared toy world.** The lecture's schematic (language = sequence of words, vision = objects or frames, sensors = time series) made concrete: a procedural "shapes + captions + sensor signal" dataset that later modules reuse, shipped with a datasheet saying what was sampled, how labels were made and which biases were planted.
+* `01-03` **Research questions and falsifiable hypotheses.** Rewriting open questions ("how does X compare…?", "why does…?") into yes/no questions with a hypothesis that an experiment could prove wrong. Then the lecture's own example, run in miniature: *does image-text alignment emerge without being trained for, as models get wider?* and *is alignment a reliable indicator of performance?* Train separate image and text encoders of increasing width on the toy world, measure cross-modal alignment (mutual nearest neighbours) against task accuracy, and see which hypothesis survives.
+* `01-04` **A bottom-up project, worked end to end (smell sensors).** A simulated electronic nose (12 substances in 4 families, 8 gas sensors, temperature and humidity). Reproduce a standard 1-D CNN baseline, analyse its errors (confusion matrix, accuracy by temperature, learning curve), state a yes/no hypothesis (*does fusing the environment as its own modality reduce confusions between similar substances?*) and test it with the same tuning budget for every model.
+* `01-05` **A top-down project, worked end to end.** Start from the vision the lecture highlights, *one omnimodal model for every modality*, break it into steps with milestones, and build steps 1–3: a common token interface (image patches, words, signal windows), one shared transformer, and modality dropout so any subset of modalities works. Evaluated MultiBench-style on four tasks against specialist models.
+* `01-06` **The dataset landscape.** A navigable table of the datasets in the lecture, grouped the way it groups them: new modalities (e.g. MIMIC, smell, touch, manufacturing), general fusion benchmarks (MultiBench), reasoning and compositionality (VQA, NLVR, Winoground, ScienceQA), agents (WebArena, VisualWebArena, OS-Atlas), social intelligence (MELD, Social-IQ) and embodied AI (R2R, EPIC-Kitchens, Ego4D, Open X-Embodiment). For each: modalities, size, task, a good first research question to try on it, and how to get started.
+* `01-07` **Getting to know a dataset.** A practical first-day checklist: modality coverage, class balance, how splits were made, and **unimodal baselines**, which tell you how much each modality contributes and which research questions the dataset is best suited for. Plus a Winoground-style compositionality probe on the toy world (swap "red square left of blue circle" for its reverse).
+* `01-08` **What is the model actually using?** Plant a background-colour cue in the toy world, train, then test on a split without it, to learn the standard technique for checking which features a model relies on.
+* `01-09` *Optional, needs internet, not built yet:* run the `01-07` routine on a small public sample of one real dataset.
+
+**Critical notes this module will raise:**
+* Yes/no research questions are easy to verify, but they also make it easy to ask small questions. "Does method A beat method B on benchmark C?" is well posed and can still be uninteresting; the notebook pairs each well-posed question with *why the answer would matter*.
+* The bottom-up route is called "safe" in the lecture, but it is safe only if the baseline is run fairly. Under-tuned baselines are the most common way bottom-up papers overstate a gain, so `01-04` tunes the baseline with the same budget as the fix.
+* `01-06` presents each dataset constructively: what it is good for and how to start using it. The real datasets are too large to train on here, so the toy world stands in for them in the hands-on notebooks.
+
+### 02 · Heterogeneity (session 2.2) · core
+* `02-01` Dimensions of heterogeneity: element type, structure, noise, relevance, measured on the toy world's modalities.
+* `02-02` Inductive biases by data type: an MLP vs a CNN on shifted images (translation equivariance), Deep Sets on point sets (permutation invariance), message passing on a small graph.
+
+### 03 · Sequences and attention (session 2.2) · core
+* `03-01` Attention from scratch: additive (Bahdanau) vs dot-product attention, visualised alignment matrices on a toy translation task.
+* `03-02` A tiny transformer and a tiny ViT: patches as tokens, what positional embeddings buy you, attention maps.
+
+### 04 · Multimodal fusion (sessions 3.2, 4.1) · core · ✅ built
+* `04-01` … `04-06` Redundancy / uniqueness / synergy, early vs late, additive vs multiplicative, bilinear and tensor, low-rank, gated and shifting fusion.
+* *Proposed additions:* `04-07` Measuring interactions: a discrete PID estimate on toy data, and the "does my model actually use cross-modal interactions?" projection test (EMAP). `04-08` Early-fusion foundation models in miniature: one token stream for image and text tokens (Chameleon-style) vs modality-specific experts (MoMa-style).
+
+### 05 · Alignment (session 4.2) · core
+* `05-01` Contrastive learning from scratch: InfoNCE / CLIP loss on the toy world, temperature, batch size, zero-shot classification and retrieval.
+* `05-02` What makes good views: shared vs nuisance information between modalities (InfoMin) and when contrastive alignment throws away what you need.
+* `05-03` The bag-of-words failure: show a contrastive model that cannot tell "red square left of blue circle" from the reverse, and the hard-negative fix.
+* `05-04` Do independently trained models converge? Measuring representation similarity (CKA, mutual nearest neighbours) between separately trained image and text encoders (Platonic representation hypothesis).
+
+### 06 · Large multimodal models (sessions 5.1, 5.2) · core
+* `06-01` Scaling laws in miniature: fit a Chinchilla-style loss curve from small runs and see how unreliable extrapolation is.
+* `06-02` Connecting vision to a language model: a frozen tiny vision encoder, a projector, a tiny language model (LLaVA-style), trained to caption the toy world.
+* `06-03` Visual instruction tuning: train only the projector, then projector + LoRA; zero-init adapters (LLaMA-Adapter style).
+* `06-04` Efficiency: mixture-of-experts routing and load balancing, and post-training quantisation (int8/int4) error, both on small models.
+* `06-05` Modality imbalance in training: one modality learns faster and starves the other; adaptive masking / rebalancing fixes.
+
+### 07 · Multimodal generation (sessions 6.1, 6.2) · core
+* `07-01` VAEs on 2-D data: the reconstruction vs KL trade-off made visible.
+* `07-02` Diffusion (DDPM) from scratch on 2-D point clouds; the noise schedule and sampling steps.
+* `07-03` Flow matching from scratch, and how it relates to diffusion (same 2-D data, side by side).
+* `07-04` Conditional generation: text-conditioned toy images with classifier-free guidance, and what guidance scale trades away.
+
+### 08 · Reasoning, RL and explainability (sessions 9.1, 9.2) · depth
+* `08-01` Learning from preferences: a reward model from pairwise comparisons, then RLHF vs DPO on a toy policy.
+* `08-02` Reward hacking: a faulty reward function the policy exploits, made visible.
+* `08-03` RL for multi-step reasoning: verifiable rewards on toy arithmetic (GRPO-style group baselines).
+* `08-04` Explaining multimodal models: gradients, integrated gradients and modality ablation; when they disagree.
+
+### 09 · Interactive agents (sessions 10.1, 12.2) · depth
+* `09-01` A vision-language-action toy: image + instruction → action in a gridworld.
+* `09-02` Search for agents: greedy vs tree search with a learned value, and its cost.
+* `09-03` Evaluating agents: success rate vs step budget, and how leaky evaluation inflates scores.
+
+### 10 · Cross-modal transfer (session 10.2) · depth
+* `10-01` Co-learning: a high-resource modality helps a low-resource one (shared encoder vs separate).
+* `10-02` Self-training and pseudo-labels across modalities, and when they amplify errors.
+* `10-03` Multitask over many modalities: negative transfer and how to detect it.
+
+### 11 · Applications (sessions 11.1–13.2) · optional
+* `11-01` Multisensor fusion with a Kalman filter vs a learned fusion model (manufacturing, autonomous vehicles).
+* `11-02` Spatio-temporal fusion on a simulated city grid.
+* `11-03` Predict-then-optimise vs decision-focused learning, and a counterfactual-reasoning toy (prescriptive modeling).
+
+### 12 · Self-evolving AI and new senses (sessions 14.1, 14.2) · depth
+* `12-01` Continual learning: catastrophic forgetting and two mitigations (replay, regularisation).
+* `12-02` An evolutionary search loop (AlphaEvolve in miniature): an LLM-free mutate-evaluate-select loop on a toy program space.
+* `12-03` New senses: modelling a smell as a set of molecules and touch as a pressure-map time series; which architectures from module 02 fit.
+
+## Size and suggested build order
+
+About 53 notebooks in total. Suggested order: **01 (research method and datasets first, as Arup asked) → 02/03 → 05 → 06 → 07**, which completes the core path, then the `04` additions, then 08, 09, 10 and 12, with 11 last.
+
+## Known weaknesses of this plan
+
+* **Toy scale.** Modules 06 and 07 teach mechanisms with models a few thousand times smaller than real ones. Behaviours that only appear at scale (in-context learning, emergent grounding) will not show up and the notebooks will say so instead of faking them.
+* **Module 11 has no lecture videos and no listed readings.** Its notebooks would be built from the topic titles alone, so they reflect my choice of content, not the course's.
+* **Not every lecture has a public video** (2.1, 3.2, 5.2, 9.2, 11.x–13.x are slides only). The mapping relies on titles and readings for those.
+* **Readings are large.** Many sessions list 5 to 15 papers. Each notebook will cite the one or two it actually implements, not the whole list.
