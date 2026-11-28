@@ -19,7 +19,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | Module | Sessions | Status |
 |---|---|---|
 | 00 Training toolkit | 2.1 | proposed |
-| 01 Challenges, datasets, top-down vs bottom-up research | 1.1, 1.2 | proposed |
+| 01 Challenges, research method (bottom-up vs top-down), datasets | 1.1, 1.2 | proposed |
 | 02 Heterogeneity | 2.2 | proposed |
 | 03 Sequences and attention | 2.2 | proposed |
 | **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |

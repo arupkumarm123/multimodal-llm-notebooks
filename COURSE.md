@@ -18,7 +18,7 @@ This is a **companion course, not a copy**. The lectures supply the topics and r
 | MIT session | Topic | Module | Video? |
 |---|---|---|---|
 | 1.1 | Course intro, core challenges | 01 | yes |
-| 1.2 | Datasets, research tasks | 01 | yes |
+| 1.2 | Research tasks and datasets, intro to AI research | 01 | yes (transcript used) |
 | 2.1 | AI / PyTorch tutorial | 00 | no |
 | 2.2 | Data and heterogeneity, architectures | 02, 03 | yes |
 | 3.2 + 4.1 | Multimodal fusion, higher-order interactions | **04 (built)** | 4.1 yes |
@@ -40,19 +40,29 @@ Priority tags: **core** = central to understanding multimodal LLMs; **depth** = 
 ### 00 · Training toolkit (session 2.1) · optional
 * `00-01` A training recipe in practice: overfit one batch, learning-rate sweeps, loss-curve pathologies (Karpathy's recipe, on a toy task).
 
-### 01 · What makes multimodal hard, datasets, and how research gets done (sessions 1.1, 1.2) · core
+### 01 · Core challenges, research method and datasets (sessions 1.1, 1.2) · core
 
-Expanded at Arup's request into a deeper dive on datasets and on top-down vs bottom-up research. *The session 1.2 transcript is being pulled; these notebooks will be refined against it before they are built.*
+Expanded at Arup's request into a deeper dive on datasets and on bottom-up vs top-down research. Checked against the session 1.2 transcript ("Multimodal Research Tasks"): research method at 4:33–15:10, datasets from 15:18.
 
-* `01-01` The six core challenges in one picture: representation, alignment, reasoning, generation, transference, quantification, each with a 10-line toy demo.
-* `01-02` Build the course's shared toy world: a procedural "shapes + captions + sounds" dataset used by later modules, with a datasheet (what was sampled, how labels were made, known biases).
-* `01-03` **Dataset anatomy and auditing.** For a multimodal dataset: modality coverage and missingness, label noise, class balance, train/test leakage (near-duplicates across splits), and the single most important check, **unimodal baselines**. A deliberately biased toy VQA set where a text-only model scores high shows how "multimodal" benchmarks can be solved without the image.
-* `01-04` **Shortcuts and spurious correlations.** Inject a background-colour shortcut into the toy world, train, then test on a shifted split; measure how much of the accuracy was the shortcut.
-* `01-05` **Top-down vs bottom-up research, as two worked workflows on the same toy world.**
-  * *Top-down:* start from a problem ("detect sarcasm from text + face"), write down requirements, pick or build the dataset, climb a baseline ladder (majority → unimodal → simple fusion → fancier fusion), stop when the gap closes.
-  * *Bottom-up:* start from a method or a hypothesis ("tensor fusion captures synergy"), design controlled synthetic tasks that isolate it, sweep the knob, then look for a real task where it should matter.
-  * Includes a one-page research-plan template, and the failure modes of each route (top-down: building a benchmark nobody can beat for boring reasons; bottom-up: a method that only wins on the synthetic task built for it).
-* `01-06` *Optional, needs internet:* a tour of real multimodal datasets via their dataset cards (sizes, licences, modalities), the same audit from `01-03` run on a small public sample.
+**What the lecture means by the two routes** (an earlier draft of this outline had them partly reversed):
+* **Bottom-up discovery:** start from what the field does today. Run the state of the art on a dataset or application you care about, find where it fails, fix that limitation. Safer and nearly guaranteed to make progress, but often incremental.
+* **Top-down research:** start from a bigger vision of where the field is going, then break it into achievable steps. Favours bigger ideas, but is riskier and can drift away from what anyone needs.
+
+Notebooks:
+* `01-01` **The six core challenges** (representation, alignment, reasoning, generation, transference, quantification), each as a 10-line toy demo.
+* `01-02` **Modalities as elements, and the shared toy world.** The lecture's schematic (language = sequence of words, vision = objects or frames, sensors = time series) made concrete: a procedural "shapes + captions + sensor signal" dataset that later modules reuse, shipped with a datasheet saying what was sampled, how labels were made and which biases were planted.
+* `01-03` **Research questions and falsifiable hypotheses.** Rewriting open questions ("how does X compare…?", "why does…?") into yes/no questions with a hypothesis that an experiment could prove wrong. Then the lecture's own example, run in miniature: *does image-text alignment emerge without being trained for, as models get wider?* and *is alignment a reliable indicator of performance?* Train separate image and text encoders of increasing width on the toy world, measure cross-modal alignment (mutual nearest neighbours) against task accuracy, and see which hypothesis survives.
+* `01-04` **A bottom-up project, worked end to end.** Take a strong method from module 04 (fusion), apply it to a "new domain" (a high-frequency sensor modality it was not designed for), diagnose *why* it fails (too little data? frequencies the encoder cannot see?), fix one limitation, and measure the gain honestly against the baseline.
+* `01-05` **A top-down project, worked end to end.** Start from the vision the lecture highlights, *one omnimodal model for every modality*, decompose it into steps, and build step one: a shared tokeniser for discrete (text) and continuous (signal) inputs. Evaluate it MultiBench-style on several toy tasks at once, because a general claim must hold across datasets, not on the one it was tuned for.
+* `01-06` **The dataset landscape.** A navigable table of the datasets in the lecture, grouped the way it groups them: new modalities (e.g. MIMIC, smell, touch, manufacturing), general fusion benchmarks (MultiBench), reasoning and compositionality (VQA, NLVR, Winoground, ScienceQA), agents (WebArena, VisualWebArena, OS-Atlas), social intelligence (MELD, Social-IQ) and embodied AI (R2R, EPIC-Kitchens, Ego4D, Open X-Embodiment). For each: modalities, size, task, and the research question it is good for.
+* `01-07` **Auditing a dataset before trusting it.** Missing modalities, label noise, class balance, near-duplicate leakage across splits, and **unimodal baselines**: a deliberately biased toy VQA set that text alone can answer. Plus a Winoground-style compositionality probe on the toy world (swap "red square left of blue circle" for its reverse).
+* `01-08` **Shortcuts and spurious correlations.** Plant a background-colour shortcut, train, test on a shifted split, and measure how much accuracy was the shortcut.
+* `01-09` *Optional, needs internet:* run the `01-07` audit on a small public sample of one real dataset.
+
+**Critical notes this module will raise:**
+* Yes/no research questions are easy to verify, but they also make it easy to ask small questions. "Does method A beat method B on benchmark C?" is well posed and can still be uninteresting; the notebook pairs each well-posed question with *why the answer would matter*.
+* The bottom-up route is called "safe" in the lecture, but it is safe only if the baseline is run fairly. Under-tuned baselines are the most common way bottom-up papers overstate a gain, so `01-04` tunes the baseline with the same budget as the fix.
+* The lecture lists many datasets; nearly all of them are too large to run here. `01-06` is a reference table, not something to train on, and the toy versions in `01-07` and `01-08` stand in for the real ones.
 
 ### 02 · Heterogeneity (session 2.2) · core
 * `02-01` Dimensions of heterogeneity: element type, structure, noise, relevance, measured on the toy world's modalities.
@@ -113,7 +123,7 @@ Expanded at Arup's request into a deeper dive on datasets and on top-down vs bot
 
 ## Size and suggested build order
 
-About 50 notebooks in total. Suggested order: **01 (datasets and research workflow first, as Arup asked) → 02/03 → 05 → 06 → 07**, which completes the core path, then the `04` additions, then 08, 09, 10 and 12, with 11 last.
+About 53 notebooks in total. Suggested order: **01 (research method and datasets first, as Arup asked) → 02/03 → 05 → 06 → 07**, which completes the core path, then the `04` additions, then 08, 09, 10 and 12, with 11 last.
 
 ## Known weaknesses of this plan
 
