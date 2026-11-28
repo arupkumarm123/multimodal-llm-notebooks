@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01, 02, 03, 04 and 05 are built. Next on the core path: 06, 07.
+**Status:** modules 01 to 06 are built. Next on the core path: 07.
 
 ## Design rules for every notebook
 
@@ -83,11 +83,11 @@ Notebooks:
 * `05-04` Representation similarity: CKA and mutual k-NN with chance levels and controls; a toy test of the Platonic representation hypothesis where similarity tracks shared supervision.
 
 ### 06 · Large multimodal models (sessions 5.1, 5.2) · core
-* `06-01` Scaling laws in miniature: fit a Chinchilla-style loss curve from small runs and see how unreliable extrapolation is.
-* `06-02` Connecting vision to a language model: a frozen tiny vision encoder, a projector, a tiny language model (LLaVA-style), trained to caption the toy world.
-* `06-03` Visual instruction tuning: train only the projector, then projector + LoRA; zero-init adapters (LLaMA-Adapter style).
-* `06-04` Efficiency: mixture-of-experts routing and load balancing, and post-training quantisation (int8/int4) error, both on small models.
-* `06-05` Modality imbalance in training: one modality learns faster and starves the other; adaptive masking / rebalancing fixes.
+* `06-01` Scaling laws in miniature: fit a Chinchilla-style law on small runs and check it against bigger ones (it over-predicted by 38–78%; the fitted floor E was 3× too high), with a bootstrap band.
+* `06-02` Connecting vision to a language model (LLaVA-style): frozen vision encoder, projector, frozen tiny LM; grid vs pooled tokens, linear vs MLP projector, random-encoder and shuffled-image controls, then unfreezing the LM.
+* `06-03` Visual instruction tuning: projector only vs LoRA vs zero-initialised adapter (LLaMA-Adapter style) vs full fine-tuning, compared on accuracy, trainable parameters and forgetting, each with its own validated learning rate.
+* `06-04` Efficiency: top-1 mixture of experts with and without a load-balancing loss (routing collapse), and post-training weight quantisation per tensor vs per channel, with an outlier filter.
+* `06-05` Modality imbalance: the faster-learned modality starves the other encoder; modality dropout, unimodal auxiliary losses and OGM-GE-style gradient modulation over 3 seeds.
 
 ### 07 · Multimodal generation (sessions 6.1, 6.2) · core
 * `07-01` VAEs on 2-D data: the reconstruction vs KL trade-off made visible.
