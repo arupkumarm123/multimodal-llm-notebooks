@@ -10,7 +10,9 @@ pip install -r requirements.txt
 jupyter lab course/
 ```
 
-Or open any notebook in Google Colab (File → Open notebook → GitHub). Every module is designed to need nothing beyond `numpy`, `matplotlib` and `torch`, run on CPU, and download no data (optional cells that use real pretrained models are marked).
+**Or use Google Colab:** click the *Open in Colab* button next to any notebook below. Every notebook is self-contained: shared course code is embedded in its first cell, so there is nothing to clone or install (Colab already has `numpy`, `torch` and `matplotlib`). Run the setup cell first, then top to bottom. While the repository is private, Colab asks you once to authorise GitHub (tick *include private repos*).
+
+Every module needs nothing beyond `numpy`, `matplotlib` and `torch`, runs on CPU, and downloads no data (optional cells that use real pretrained models are marked).
 
 ## Course
 
@@ -19,7 +21,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | Module | Sessions | Status |
 |---|---|---|
 | 00 Training toolkit | 2.1 | proposed |
-| 01 Challenges, research method (bottom-up vs top-down), datasets | 1.1, 1.2 | proposed |
+| **01 Challenges, research method (bottom-up vs top-down), datasets** | 1.1, 1.2 | ✅ built (8 notebooks) |
 | 02 Heterogeneity | 2.2 | proposed |
 | 03 Sequences and attention | 2.2 | proposed |
 | **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |
@@ -32,29 +34,46 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | 11 Applications | 11.1–13.2 | proposed |
 | 12 Self-evolving AI, new senses | 14.1, 14.2 | proposed |
 
+### Module 01 · Core challenges, research method and datasets (built)
+
+Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06–08 are about datasets.
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [The six core challenges](course/01-foundations-research-datasets/01_six_core_challenges.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/01_six_core_challenges.ipynb) | one small experiment each: representation, alignment, reasoning, generation, transference, quantification | ~50 s |
+| 02 | [Modalities as elements](course/01-foundations-research-datasets/02_modalities_as_elements_toy_world.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/02_modalities_as_elements_toy_world.ipynb) | the course's toy world (image + caption + sensor signal) split into patches, tokens and windows; its datasheet | ~10 s |
+| 03 | [Research questions and hypotheses](course/01-foundations-research-datasets/03_research_questions_and_hypotheses.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/03_research_questions_and_hypotheses.ipynb) | rewriting questions into falsifiable yes/no form; the lecture's alignment example run in miniature, with a control that changes the verdict | ~2 min |
+| 04 | [Bottom-up project: smell sensors](course/01-foundations-research-datasets/04_bottom_up_project_smell_sensors.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/04_bottom_up_project_smell_sensors.ipynb) | baseline → error analysis (confusion matrix, temperature) → yes/no hypothesis → fair test of environment-conditioned fusion | ~1.5 min |
+| 05 | [Top-down project: one model for every modality](course/01-foundations-research-datasets/05_top_down_project_one_model_every_modality.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/05_top_down_project_one_model_every_modality.ipynb) | vision → milestones → a shared transformer over image, text and signal tokens, evaluated MultiBench-style | ~45 s |
+| 06 | [The dataset landscape](course/01-foundations-research-datasets/06_dataset_landscape.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/06_dataset_landscape.ipynb) | a searchable map of the lecture's datasets by theme and modality, each with a first research question | ~5 s |
+| 07 | [Getting to know a dataset](course/01-foundations-research-datasets/07_getting_to_know_a_dataset.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/07_getting_to_know_a_dataset.ipynb) | class balance, the baseline ladder on a toy VQA set, and a Winoground-style word-order probe | ~40 s |
+| 08 | [What is the model actually using?](course/01-foundations-research-datasets/08_what_is_the_model_using.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/08_what_is_the_model_using.ipynb) | counterfactual splits expose a background shortcut; channel-shuffle augmentation fixes it | ~20 s |
+
 ### Module 04 · Multimodal fusion (built)
 
 | # | Notebook | Concept | What you will see | Runtime (CPU) |
 |---|---|---|---|---|
-| 01 | [Redundancy, uniqueness, synergy](course/04-fusion/01_interactions_redundancy_uniqueness_synergy.ipynb) | the three kinds of cross-modal interaction | diagonal vs vertical vs checkerboard data; unimodal models at chance on synergy | ~15 s |
-| 02 | [Raw vs feature, early vs late fusion](course/04-fusion/02_raw_vs_feature_and_early_vs_late_fusion.ipynb) | what and where to fuse | a frozen FFT encoder makes fusion easy; late fusion provably fails on XOR; data-efficiency curves | ~30 s |
-| 03 | [Additive vs multiplicative fusion](course/04-fusion/03_additive_vs_multiplicative_fusion.ipynb) | `w1·xA + w2·xB` vs `+ w3·xA·xB` | the lecture's smiling × critic plots: parallel lines vs rotated lines; XOR is purely multiplicative | ~15 s |
-| 04 | [Bilinear and tensor fusion](course/04-fusion/04_bilinear_and_tensor_fusion.ipynb) | element-wise vs outer product, the "append a 1" trick, 3-way tensors | heatmaps of each operator; which operator can learn a cross-index interaction; blow-up of `(d+1)^M` | ~15 s |
-| 05 | [Low-rank tensor fusion and LoRA](course/04-fusion/05_low_rank_tensor_fusion.ipynb) | rank-`r` factorisation without building the tensor | numeric proof of the identity; error vs rank on rank-3 and full-rank targets; SVD spectra; LoRA toy | ~55 s |
-| 06 | [Gated and shifting fusion](course/04-fusion/06_gated_and_shifting_fusion.ipynb) | data-dependent weights; language-primary fusion | gates that switch off a broken sensor; "wow" shifted by facial expression; the β trade-off under a noisy camera | ~20 s |
+| 01 | [Redundancy, uniqueness, synergy](course/04-fusion/01_interactions_redundancy_uniqueness_synergy.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/01_interactions_redundancy_uniqueness_synergy.ipynb) | the three kinds of cross-modal interaction | diagonal vs vertical vs checkerboard data; unimodal models at chance on synergy | ~15 s |
+| 02 | [Raw vs feature, early vs late fusion](course/04-fusion/02_raw_vs_feature_and_early_vs_late_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/02_raw_vs_feature_and_early_vs_late_fusion.ipynb) | what and where to fuse | a frozen FFT encoder makes fusion easy; late fusion provably fails on XOR; data-efficiency curves | ~30 s |
+| 03 | [Additive vs multiplicative fusion](course/04-fusion/03_additive_vs_multiplicative_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/03_additive_vs_multiplicative_fusion.ipynb) | `w1·xA + w2·xB` vs `+ w3·xA·xB` | the lecture's smiling × critic plots: parallel lines vs rotated lines; XOR is purely multiplicative | ~15 s |
+| 04 | [Bilinear and tensor fusion](course/04-fusion/04_bilinear_and_tensor_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/04_bilinear_and_tensor_fusion.ipynb) | element-wise vs outer product, the "append a 1" trick, 3-way tensors | heatmaps of each operator; which operator can learn a cross-index interaction; blow-up of `(d+1)^M` | ~15 s |
+| 05 | [Low-rank tensor fusion and LoRA](course/04-fusion/05_low_rank_tensor_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/05_low_rank_tensor_fusion.ipynb) | rank-`r` factorisation without building the tensor | numeric proof of the identity; error vs rank on rank-3 and full-rank targets; SVD spectra; LoRA toy | ~55 s |
+| 06 | [Gated and shifting fusion](course/04-fusion/06_gated_and_shifting_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/06_gated_and_shifting_fusion.ipynb) | data-dependent weights; language-primary fusion | gates that switch off a broken sensor; "wow" shifted by facial expression; the β trade-off under a noisy camera | ~20 s |
 
 ## Honest caveats
 
-* **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks deliberately show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
+* **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
 * **Single seeds.** Most experiments run one seed to stay fast. Small gaps (a few points) are within noise; the exercises suggest multi-seed runs.
 * **The lecture transcript was auto-generated captions.** Coefficient values quoted in the lecture are not reproduced exactly; our simulations use their own ground truth.
 
 ## Repository layout
 
 ```
-COURSE.md            full module plan
+COURSE.md                            full module plan
 course/
-  04-fusion/         built
+  common/                            shared toy world + helpers (embedded into each notebook's setup cell)
+  01-foundations-research-datasets/  built
+  04-fusion/                         built
 requirements.txt
 ```
 

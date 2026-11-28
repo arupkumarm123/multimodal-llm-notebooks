@@ -4,11 +4,11 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** module 04 is built. Everything else is a proposal to confirm, cut or reorder before it gets built.
+**Status:** modules 01 and 04 are built. The core path (02, 03, 05, 06, 07) is next, in the order Arup chose.
 
 ## Design rules for every notebook
 
-1. **Runs on CPU in about a minute, with no downloads.** Synthetic or tiny procedurally generated data (shapes, toy sentences, 2-D point clouds, simulated sensors). Where a real pretrained model would make the point better, it goes in an *optional* cell at the end that is skipped if offline.
+1. **Runs on CPU in about a minute or two, with no downloads, and opens directly in Google Colab** (shared code is embedded in the first cell). Synthetic or tiny procedurally generated data (shapes, toy sentences, 2-D point clouds, simulated sensors). Where a real pretrained model would make the point better, it goes in an *optional* cell at the end that is skipped if offline.
 2. **Every claim gets a plot or a number** the notebook itself produced.
 3. **Ends with "Critical notes"** that test the lecture's claims against the notebook's own results and say where toy evidence stops, plus exercises.
 4. **Executed end to end before it is committed.** Any text that the results contradict is rewritten.
@@ -40,7 +40,7 @@ Priority tags: **core** = central to understanding multimodal LLMs; **depth** = 
 ### 00 · Training toolkit (session 2.1) · optional
 * `00-01` A training recipe in practice: overfit one batch, learning-rate sweeps, loss-curve pathologies (Karpathy's recipe, on a toy task).
 
-### 01 · Core challenges, research method and datasets (sessions 1.1, 1.2) · core
+### 01 · Core challenges, research method and datasets (sessions 1.1, 1.2) · core · ✅ built
 
 Expanded at Arup's request into a deeper dive on datasets and on bottom-up vs top-down research. Checked against the session 1.2 transcript ("Multimodal Research Tasks"): research method at 4:33–15:10, datasets from 15:18.
 
@@ -52,17 +52,17 @@ Notebooks:
 * `01-01` **The six core challenges** (representation, alignment, reasoning, generation, transference, quantification), each as a 10-line toy demo.
 * `01-02` **Modalities as elements, and the shared toy world.** The lecture's schematic (language = sequence of words, vision = objects or frames, sensors = time series) made concrete: a procedural "shapes + captions + sensor signal" dataset that later modules reuse, shipped with a datasheet saying what was sampled, how labels were made and which biases were planted.
 * `01-03` **Research questions and falsifiable hypotheses.** Rewriting open questions ("how does X compare…?", "why does…?") into yes/no questions with a hypothesis that an experiment could prove wrong. Then the lecture's own example, run in miniature: *does image-text alignment emerge without being trained for, as models get wider?* and *is alignment a reliable indicator of performance?* Train separate image and text encoders of increasing width on the toy world, measure cross-modal alignment (mutual nearest neighbours) against task accuracy, and see which hypothesis survives.
-* `01-04` **A bottom-up project, worked end to end.** Take a strong method from module 04 (fusion), apply it to a "new domain" (a high-frequency sensor modality it was not designed for), diagnose *why* it fails (too little data? frequencies the encoder cannot see?), fix one limitation, and measure the gain honestly against the baseline.
-* `01-05` **A top-down project, worked end to end.** Start from the vision the lecture highlights, *one omnimodal model for every modality*, decompose it into steps, and build step one: a shared tokeniser for discrete (text) and continuous (signal) inputs. Evaluate it MultiBench-style on several toy tasks at once, because a general claim must hold across datasets, not on the one it was tuned for.
-* `01-06` **The dataset landscape.** A navigable table of the datasets in the lecture, grouped the way it groups them: new modalities (e.g. MIMIC, smell, touch, manufacturing), general fusion benchmarks (MultiBench), reasoning and compositionality (VQA, NLVR, Winoground, ScienceQA), agents (WebArena, VisualWebArena, OS-Atlas), social intelligence (MELD, Social-IQ) and embodied AI (R2R, EPIC-Kitchens, Ego4D, Open X-Embodiment). For each: modalities, size, task, and the research question it is good for.
-* `01-07` **Auditing a dataset before trusting it.** Missing modalities, label noise, class balance, near-duplicate leakage across splits, and **unimodal baselines**: a deliberately biased toy VQA set that text alone can answer. Plus a Winoground-style compositionality probe on the toy world (swap "red square left of blue circle" for its reverse).
-* `01-08` **Shortcuts and spurious correlations.** Plant a background-colour shortcut, train, test on a shifted split, and measure how much accuracy was the shortcut.
-* `01-09` *Optional, needs internet:* run the `01-07` audit on a small public sample of one real dataset.
+* `01-04` **A bottom-up project, worked end to end (smell sensors).** A simulated electronic nose (12 substances in 4 families, 8 gas sensors, temperature and humidity). Reproduce a standard 1-D CNN baseline, analyse its errors (confusion matrix, accuracy by temperature, learning curve), state a yes/no hypothesis (*does fusing the environment as its own modality reduce confusions between similar substances?*) and test it with the same tuning budget for every model.
+* `01-05` **A top-down project, worked end to end.** Start from the vision the lecture highlights, *one omnimodal model for every modality*, break it into steps with milestones, and build steps 1–3: a common token interface (image patches, words, signal windows), one shared transformer, and modality dropout so any subset of modalities works. Evaluated MultiBench-style on four tasks against specialist models.
+* `01-06` **The dataset landscape.** A navigable table of the datasets in the lecture, grouped the way it groups them: new modalities (e.g. MIMIC, smell, touch, manufacturing), general fusion benchmarks (MultiBench), reasoning and compositionality (VQA, NLVR, Winoground, ScienceQA), agents (WebArena, VisualWebArena, OS-Atlas), social intelligence (MELD, Social-IQ) and embodied AI (R2R, EPIC-Kitchens, Ego4D, Open X-Embodiment). For each: modalities, size, task, a good first research question to try on it, and how to get started.
+* `01-07` **Getting to know a dataset.** A practical first-day checklist: modality coverage, class balance, how splits were made, and **unimodal baselines**, which tell you how much each modality contributes and which research questions the dataset is best suited for. Plus a Winoground-style compositionality probe on the toy world (swap "red square left of blue circle" for its reverse).
+* `01-08` **What is the model actually using?** Plant a background-colour cue in the toy world, train, then test on a split without it, to learn the standard technique for checking which features a model relies on.
+* `01-09` *Optional, needs internet, not built yet:* run the `01-07` routine on a small public sample of one real dataset.
 
 **Critical notes this module will raise:**
 * Yes/no research questions are easy to verify, but they also make it easy to ask small questions. "Does method A beat method B on benchmark C?" is well posed and can still be uninteresting; the notebook pairs each well-posed question with *why the answer would matter*.
 * The bottom-up route is called "safe" in the lecture, but it is safe only if the baseline is run fairly. Under-tuned baselines are the most common way bottom-up papers overstate a gain, so `01-04` tunes the baseline with the same budget as the fix.
-* The lecture lists many datasets; nearly all of them are too large to run here. `01-06` is a reference table, not something to train on, and the toy versions in `01-07` and `01-08` stand in for the real ones.
+* `01-06` presents each dataset constructively: what it is good for and how to start using it. The real datasets are too large to train on here, so the toy world stands in for them in the hands-on notebooks.
 
 ### 02 · Heterogeneity (session 2.2) · core
 * `02-01` Dimensions of heterogeneity: element type, structure, noise, relevance, measured on the toy world's modalities.
