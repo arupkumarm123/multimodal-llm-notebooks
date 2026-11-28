@@ -26,7 +26,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **03 Sequences and attention** | 2.2 | ✅ built (2 notebooks) |
 | **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |
 | **05 Alignment** | 4.2 | ✅ built (4 notebooks) |
-| 06 Large multimodal models | 5.1, 5.2 | proposed |
+| **06 Large multimodal models** | 5.1, 5.2 | ✅ built (5 notebooks) |
 | 07 Multimodal generation | 6.1, 6.2 | proposed |
 | 08 Reasoning, RL, explainability | 9.1, 9.2 | proposed |
 | 09 Interactive agents | 10.1, 12.2 | proposed |
@@ -83,6 +83,16 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 03 | [Attribute binding and hard negatives](course/05-alignment/03_binding_and_hard_negatives.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/05-alignment/03_binding_and_hard_negatives.ipynb) | bag of words is exactly at chance on colour/shape swaps; the "needs hard negatives" hypothesis is tested and fails in the toy; hard negatives help only the swap type they were built from | ~4 min |
 | 04 | [Representation similarity](course/05-alignment/04_representation_similarity.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/05-alignment/04_representation_similarity.ipynb) | CKA and mutual k-NN with their chance levels; the two metrics disagree; cross-modal "convergence" appears exactly where supervision is shared | ~30 s |
 
+### Module 06 · Large multimodal models (built)
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [Scaling laws in miniature](course/06-large-multimodal-models/01_scaling_laws_in_miniature.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/01_scaling_laws_in_miniature.ipynb) | fit L(N, D) on small runs, extrapolate, compare: over-predicts big runs by 38–78%; bootstrap band misses the truth | ~2 min |
+| 02 | [Vision encoder → language model (LLaVA-style)](course/06-large-multimodal-models/02_vision_to_language_model.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/02_vision_to_language_model.ipynb) | projector-only training partly works; grid tokens beat a pooled token; unfreezing the LM gives perfect captions; shuffled-image control | ~1.5 min |
+| 03 | [Visual instruction tuning](course/06-large-multimodal-models/03_visual_instruction_tuning.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/03_visual_instruction_tuning.ipynb) | projector only vs LoRA vs zero-init adapter vs full fine-tuning: accuracy, trainable parameters, and forgetting | ~6.5 min |
+| 04 | [Mixture of experts and quantisation](course/06-large-multimodal-models/04_efficiency_moe_and_quantisation.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/04_efficiency_moe_and_quantisation.ipynb) | MoE beats dense at equal compute; routing collapses without a balancing loss; one outlier filter breaks per-tensor 4-bit quantisation | ~1 min |
+| 05 | [Modality imbalance](course/06-large-multimodal-models/05_modality_imbalance.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/06-large-multimodal-models/05_modality_imbalance.ipynb) | the faster modality starves the other encoder; modality dropout, auxiliary losses and gradient modulation compared over 3 seeds | ~1 min |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -100,6 +110,7 @@ course/
   03-sequences-attention/            built
   04-fusion/                         built
   05-alignment/                      built
+  06-large-multimodal-models/        built
 requirements.txt
 ```
 
