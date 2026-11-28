@@ -22,8 +22,8 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 |---|---|---|
 | 00 Training toolkit | 2.1 | proposed |
 | **01 Challenges, research method (bottom-up vs top-down), datasets** | 1.1, 1.2 | ✅ built (8 notebooks) |
-| 02 Heterogeneity | 2.2 | proposed |
-| 03 Sequences and attention | 2.2 | proposed |
+| **02 Heterogeneity** | 2.2 | ✅ built (2 notebooks) |
+| **03 Sequences and attention** | 2.2 | ✅ built (2 notebooks) |
 | **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |
 | 05 Alignment | 4.2 | proposed |
 | 06 Large multimodal models | 5.1, 5.2 | proposed |
@@ -49,6 +49,20 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 07 | [Getting to know a dataset](course/01-foundations-research-datasets/07_getting_to_know_a_dataset.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/07_getting_to_know_a_dataset.ipynb) | class balance, the baseline ladder on a toy VQA set, and a Winoground-style word-order probe | ~40 s |
 | 08 | [What is the model actually using?](course/01-foundations-research-datasets/08_what_is_the_model_using.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/01-foundations-research-datasets/08_what_is_the_model_using.ipynb) | counterfactual splits expose a background shortcut; channel-shuffle augmentation fixes it | ~20 s |
 
+### Module 02 · Heterogeneity (built)
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [Dimensions of heterogeneity](course/02-heterogeneity/01_dimensions_of_heterogeneity.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/02-heterogeneity/01_dimensions_of_heterogeneity.ipynb) | one measurement per dimension (representation, distribution, structure, information, noise, relevance) and a heterogeneity profile | ~15 s |
+| 02 | [Inductive biases by data type](course/02-heterogeneity/02_inductive_biases_by_data_type.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/02-heterogeneity/02_inductive_biases_by_data_type.ipynb) | CNN + global pooling generalises to unseen positions; Deep Sets on sets; message passing reaches one hop per layer | ~20 s |
+
+### Module 03 · Sequences and attention (built)
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [Attention from scratch](course/03-sequences-attention/01_attention_from_scratch.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/03-sequences-attention/01_attention_from_scratch.ipynb) | attention as a soft lookup; seq2seq accuracy by sentence length with and without attention; learned alignment maps | ~1.5 min |
+| 02 | [A tiny transformer and ViT](course/03-sequences-attention/02_tiny_transformer_and_vit.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/03-sequences-attention/02_tiny_transformer_and_vit.ipynb) | patches as tokens; position is impossible without positional embeddings; [CLS] attention maps; ViT vs CNN by data size | ~1.2 min |
+
 ### Module 04 · Multimodal fusion (built)
 
 | # | Notebook | Concept | What you will see | Runtime (CPU) |
@@ -73,6 +87,8 @@ COURSE.md                            full module plan
 course/
   common/                            shared toy world + helpers (embedded into each notebook's setup cell)
   01-foundations-research-datasets/  built
+  02-heterogeneity/                  built
+  03-sequences-attention/            built
   04-fusion/                         built
 requirements.txt
 ```
