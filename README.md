@@ -31,7 +31,7 @@ To study this alongside Stanford CS336 and other resources, see the **[study roa
 | **01 Challenges, research method (bottom-up vs top-down), datasets** | 1.1, 1.2 | ✅ built (8 notebooks) |
 | **02 Heterogeneity** | 2.2 | ✅ built (2 notebooks) |
 | **03 Sequences and attention** | 2.2 | ✅ built (2 notebooks) |
-| **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (6 notebooks) |
+| **04 Multimodal fusion** | 3.2, 4.1 | ✅ built (8 notebooks) |
 | **05 Alignment** | 4.2 | ✅ built (4 notebooks) |
 | **06 Large multimodal models** | 5.1, 5.2 | ✅ built (5 notebooks) |
 | **07 Multimodal generation** | 6.1, 6.2 | ✅ built (4 notebooks) |
@@ -80,6 +80,8 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 04 | [Bilinear and tensor fusion](course/04-fusion/04_bilinear_and_tensor_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/04_bilinear_and_tensor_fusion.ipynb) | element-wise vs outer product, the "append a 1" trick, 3-way tensors | heatmaps of each operator; which operator can learn a cross-index interaction; blow-up of `(d+1)^M` | ~15 s |
 | 05 | [Low-rank tensor fusion and LoRA](course/04-fusion/05_low_rank_tensor_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/05_low_rank_tensor_fusion.ipynb) | rank-`r` factorisation without building the tensor | numeric proof of the identity; error vs rank on rank-3 and full-rank targets; SVD spectra; LoRA toy | ~55 s |
 | 06 | [Gated and shifting fusion](course/04-fusion/06_gated_and_shifting_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/06_gated_and_shifting_fusion.ipynb) | data-dependent weights; language-primary fusion | gates that switch off a broken sensor; "wow" shifted by facial expression; the β trade-off under a noisy camera | ~20 s |
+| 07 | [Measuring interactions](course/04-fusion/07_measuring_interactions.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/07_measuring_interactions.ipynb) | PID (BROJA vs MMI) and the EMAP projection test | definitions disagree on the 'copy' case; noisy redundant sensors show real synergy; a shuffled-label control exposes estimator bias; synergy in bits need not mean a classifier uses interactions | ~1.5 min |
+| 08 | [Early fusion in miniature](course/04-fusion/08_early_fusion_token_stream.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/04-fusion/08_early_fusion_token_stream.ipynb) | one token stream (Chameleon-style) vs modality experts (MoMa-style) vs late fusion | on a small closed question space late fusion wins (0.97–0.99), even with a 2-d summary; experts make no clear difference | ~7 min |
 
 ### Module 05 · Alignment (built)
 

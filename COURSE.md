@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 10 and 12 are built (core path complete, plus 08, 09, 10 and 12). Next: the `04` additions, with 11 last.
+**Status:** modules 01 to 10 and 12 are built, including the `04` additions. Remaining: 11 (applications).
 
 ## Design rules for every notebook
 
@@ -74,7 +74,8 @@ Notebooks:
 
 ### 04 · Multimodal fusion (sessions 3.2, 4.1) · core · ✅ built
 * `04-01` … `04-06` Redundancy / uniqueness / synergy, early vs late, additive vs multiplicative, bilinear and tensor, low-rank, gated and shifting fusion.
-* *Proposed additions:* `04-07` Measuring interactions: a discrete PID estimate on toy data, and the "does my model actually use cross-modal interactions?" projection test (EMAP). `04-08` Early-fusion foundation models in miniature: one token stream for image and text tokens (Chameleon-style) vs modality-specific experts (MoMa-style).
+* `04-07` Measuring interactions: discrete PID (BROJA solved by mirror descent, compared with MMI) on gates and toy data, a shuffled-label bias control, and the EMAP projection test.
+* `04-08` Early-fusion foundation models in miniature: one token stream (Chameleon-style) vs modality experts (MoMa-style) vs late fusion on a binding-trap VQA task, plus a summary-bottleneck test.
 
 ### 05 · Alignment (session 4.2) · core
 * `05-01` Contrastive learning from scratch: InfoNCE / CLIP loss on the toy world, temperature, batch size, zero-shot classification with prompt ensembles, and compositional generalisation (a held-out combination composes; correlated attributes do not).
