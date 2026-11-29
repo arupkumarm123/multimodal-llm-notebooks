@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 10 are built (core path complete, plus 08, 09 and 10). Next: 12, the `04` additions, with 11 last.
+**Status:** modules 01 to 10 and 12 are built (core path complete, plus 08, 09, 10 and 12). Next: the `04` additions, with 11 last.
 
 ## Design rules for every notebook
 
@@ -116,10 +116,10 @@ Notebooks:
 * `11-02` Spatio-temporal fusion on a simulated city grid.
 * `11-03` Predict-then-optimise vs decision-focused learning, and a counterfactual-reasoning toy (prescriptive modeling).
 
-### 12 · Self-evolving AI and new senses (sessions 14.1, 14.2) · depth
-* `12-01` Continual learning: catastrophic forgetting and two mitigations (replay, regularisation).
-* `12-02` An evolutionary search loop (AlphaEvolve in miniature): an LLM-free mutate-evaluate-select loop on a toy program space.
-* `12-03` New senses: modelling a smell as a set of molecules and touch as a pressure-map time series; which architectures from module 02 fit.
+### 12 · Self-evolving AI and new senses (sessions 14.1, 14.2) · depth · ✅ built
+* `12-01` Continual learning: class- vs task-incremental forgetting, replay (buffer-size sweep) and EWC (strength sweep), and a linear probe showing the forgetting is mostly in the head.
+* `12-02` An evolutionary search loop (AlphaEvolve in miniature): random search vs hill climbing vs evolution on symbolic regression; evaluator score vs true error, bloat, a wider evaluator and a size penalty.
+* `12-03` New senses: smell as a set of molecules (concatenation, sum, Deep Sets, set attention; reordering and bigger mixtures) and touch as pressure maps over time (time averaging, MLP, CNN + GRU, 3-D conv; transfer across the pad).
 
 ## Size and suggested build order
 
