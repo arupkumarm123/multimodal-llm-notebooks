@@ -23,6 +23,8 @@ Every module needs nothing beyond `numpy`, `matplotlib` and `torch`, runs on CPU
 
 The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Anything** (Spring 2026, [course site](https://mit-mi.github.io/mmai-course/spring2026/)). The full module plan, the lecture-to-module map and the build order are in **[COURSE.md](COURSE.md)**.
 
+To study this alongside Stanford CS336 and other resources, see the **[study roadmap](ROADMAP.md)**.
+
 | Module | Sessions | Status |
 |---|---|---|
 | 00 Training toolkit | 2.1 | proposed |
