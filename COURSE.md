@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 08 are built (core path complete, plus 08). Next: 09, 10 and 12, the `04` additions, with 11 last.
+**Status:** modules 01 to 09 are built (core path complete, plus 08 and 09). Next: 10 and 12, the `04` additions, with 11 last.
 
 ## Design rules for every notebook
 
@@ -101,10 +101,10 @@ Notebooks:
 * `08-03` RL with verifiable rewards on two-digit addition: REINFORCE, batch baseline and GRPO group baselines; RL vs supervised learning with all answers; pass@k to test "sharpening vs new ability".
 * `08-04` Explaining a multimodal model: gradient × input, integrated gradients (with completeness check) and modality ablation with two baselines; where they disagree, and the weight-randomisation sanity check.
 
-### 09 · Interactive agents (sessions 10.1, 12.2) · depth
-* `09-01` A vision-language-action toy: image + instruction → action in a gridworld.
-* `09-02` Search for agents: greedy vs tree search with a learned value, and its cost.
-* `09-03` Evaluating agents: success rate vs step budget, and how leaky evaluation inflates scores.
+### 09 · Interactive agents (sessions 10.1, 12.2) · depth · ✅ built
+* `09-01` A vision-language-action toy: picture + instruction → action in a gridworld. Behaviour cloning, a language-blind baseline, compositional generalisation to held-out colour–shape goals (early fusion, FiLM, factorised scoring), and a DAgger test that separates covariate shift from a generalisation gap.
+* `09-02` Search for agents: greedy policy vs depth-limited lookahead with a learned value, success vs model calls, and a noisy-oracle study showing the stop decision is the bottleneck.
+* `09-03` Evaluating agents: success vs step budget for two agents, train–test leakage, lenient success checkers, and how many tasks are needed to separate two agents (paired bootstrap, seed variance).
 
 ### 10 · Cross-modal transfer (session 10.2) · depth
 * `10-01` Co-learning: a high-resource modality helps a low-resource one (shared encoder vs separate).
