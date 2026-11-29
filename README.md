@@ -14,6 +14,11 @@ jupyter lab course/
 
 Every module needs nothing beyond `numpy`, `matplotlib` and `torch`, runs on CPU, and downloads no data (optional cells that use real pretrained models are marked).
 
+## References
+
+* **[Datasets from Lecture 1.2](references/datasets-lecture-1.2.md):** every dataset in the "Multimodal Research Tasks" lecture, with where to get it and the research opportunities the lecture points to (with video timestamps).
+* **[Papers cited in the lectures](references/papers-cited.md):** about 210 papers from the course reading lists and lecture slides, each with a link, the sessions that cite it, a short summary and, where warranted, a critical note. Also lists three wrong links on the course site.
+
 ## Course
 
 The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Anything** (Spring 2026, [course site](https://mit-mi.github.io/mmai-course/spring2026/)). The full module plan, the lecture-to-module map and the build order are in **[COURSE.md](COURSE.md)**.
