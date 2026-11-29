@@ -29,7 +29,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **06 Large multimodal models** | 5.1, 5.2 | ✅ built (5 notebooks) |
 | **07 Multimodal generation** | 6.1, 6.2 | ✅ built (4 notebooks) |
 | **08 Reasoning, RL, explainability** | 9.1, 9.2 | ✅ built (4 notebooks) |
-| 09 Interactive agents | 10.1, 12.2 | proposed |
+| **09 Interactive agents** | 10.1, 12.2 | ✅ built (3 notebooks) |
 | 10 Cross-modal transfer | 10.2 | proposed |
 | 11 Applications | 11.1–13.2 | proposed |
 | 12 Self-evolving AI, new senses | 14.1, 14.2 | proposed |
@@ -111,6 +111,16 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 03 | [RL with verifiable rewards (GRPO)](course/08-reasoning-rl-explainability/03_rl_with_verifiable_rewards.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/08-reasoning-rl-explainability/03_rl_with_verifiable_rewards.ipynb) | two-digit addition from right/wrong rewards: 22% → 81%; GRPO vs REINFORCE; pass@k shows RL mostly sharpens the base model | ~4.5 min |
 | 04 | [Explaining multimodal models](course/08-reasoning-rl-explainability/04_explaining_multimodal_models.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/08-reasoning-rl-explainability/04_explaining_multimodal_models.ipynb) | modality ablation vs integrated gradients disagree on redundant information; baselines matter; gradient × input mostly fails the randomisation sanity check | ~15 s |
 
+### Module 09 · Interactive agents (built)
+
+A gridworld vision-language-action agent (picture + instruction → action), reused across all three notebooks.
+
+| # | Notebook | What you'll see | CPU time |
+|---|---|---|---|
+| 01 | [A vision-language-action agent](course/09-interactive-agents/01_vision_language_action.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/09-interactive-agents/01_vision_language_action.ipynb) | behaviour cloning works on seen goals but fails on new colour–shape combinations, even with factorised scoring, unless the inputs are factorised too; DAgger fixes training layouts but not new ones | ~7.5 min |
+| 02 | [Search for agents](course/09-interactive-agents/02_search_for_agents.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/09-interactive-agents/02_search_for_agents.ipynb) | lookahead with a learned value lifts success from 0.49 to 0.86; deeper search adds nothing because the stop decision, not the search, is the bottleneck | ~3 min |
+| 03 | [Evaluating agents](course/09-interactive-agents/03_evaluating_agents.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/09-interactive-agents/03_evaluating_agents.ipynb) | step budget, train–test leakage, lenient checkers and sample size: leakage inflates the score most; 20 tasks cannot separate two agents 0.06 apart | ~2 min |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -131,6 +141,7 @@ course/
   06-large-multimodal-models/        built
   07-generation/                     built
   08-reasoning-rl-explainability/    built
+  09-interactive-agents/             built
 requirements.txt
 ```
 
