@@ -28,7 +28,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **05 Alignment** | 4.2 | ✅ built (4 notebooks) |
 | **06 Large multimodal models** | 5.1, 5.2 | ✅ built (5 notebooks) |
 | **07 Multimodal generation** | 6.1, 6.2 | ✅ built (4 notebooks) |
-| 08 Reasoning, RL, explainability | 9.1, 9.2 | proposed |
+| **08 Reasoning, RL, explainability** | 9.1, 9.2 | ✅ built (4 notebooks) |
 | 09 Interactive agents | 10.1, 12.2 | proposed |
 | 10 Cross-modal transfer | 10.2 | proposed |
 | 11 Applications | 11.1–13.2 | proposed |
@@ -102,6 +102,15 @@ Follows sessions 1.1 and 1.2. Notebooks 03–05 walk through research method; 06
 | 03 | [Flow matching](course/07-generation/03_flow_matching.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/07-generation/03_flow_matching.ipynb) | velocity regression and Euler sampling vs DDIM at equal steps; curved paths, and one reflow making 1-step sampling work | ~1 min |
 | 04 | [Text-to-image with classifier-free guidance](course/07-generation/04_text_conditioned_generation_cfg.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/07-generation/04_text_conditioned_generation_cfg.ipynb) | prompt-conditioned 12×12 generator; guidance scale vs prompt accuracy, size/position diversity and saturation | ~4 min |
 
+### Module 08 · Reasoning, RL and explainability (built)
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [Learning from preferences](course/08-reasoning-rl-explainability/01_learning_from_preferences.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/08-reasoning-rl-explainability/01_learning_from_preferences.ipynb) | Bradley–Terry reward model from simulated comparisons; exact RLHF vs DPO across β; utility gained per nat of drift | ~1.5 min |
+| 02 | [Reward hacking](course/08-reasoning-rl-explainability/02_reward_hacking.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/08-reasoning-rl-explainability/02_reward_hacking.ipynb) | a small labeller bias towards "large" becomes a reward-model bias; past β ≈ 0.1 true utility falls while the proxy stays high; DPO is hacked too | ~4 min |
+| 03 | [RL with verifiable rewards (GRPO)](course/08-reasoning-rl-explainability/03_rl_with_verifiable_rewards.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/08-reasoning-rl-explainability/03_rl_with_verifiable_rewards.ipynb) | two-digit addition from right/wrong rewards: 22% → 81%; GRPO vs REINFORCE; pass@k shows RL mostly sharpens the base model | ~4.5 min |
+| 04 | [Explaining multimodal models](course/08-reasoning-rl-explainability/04_explaining_multimodal_models.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/08-reasoning-rl-explainability/04_explaining_multimodal_models.ipynb) | modality ablation vs integrated gradients disagree on redundant information; baselines matter; gradient × input mostly fails the randomisation sanity check | ~15 s |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -121,6 +130,7 @@ course/
   05-alignment/                      built
   06-large-multimodal-models/        built
   07-generation/                     built
+  08-reasoning-rl-explainability/    built
 requirements.txt
 ```
 

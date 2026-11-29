@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 07 are built, which completes the core path. Next: the `04` additions, then 08, 09, 10 and 12, with 11 last.
+**Status:** modules 01 to 08 are built (core path complete, plus 08). Next: 09, 10 and 12, the `04` additions, with 11 last.
 
 ## Design rules for every notebook
 
@@ -96,10 +96,10 @@ Notebooks:
 * `07-04` Text-conditioned toy images with classifier-free guidance: what the guidance scale trades between prompt adherence, diversity and saturation.
 
 ### 08 · Reasoning, RL and explainability (sessions 9.1, 9.2) · depth
-* `08-01` Learning from preferences: a reward model from pairwise comparisons, then RLHF vs DPO on a toy policy.
-* `08-02` Reward hacking: a faulty reward function the policy exploits, made visible.
-* `08-03` RL for multi-step reasoning: verifiable rewards on toy arithmetic (GRPO-style group baselines).
-* `08-04` Explaining multimodal models: gradients, integrated gradients and modality ablation; when they disagree.
+* `08-01` Learning from preferences: a Bradley–Terry reward model from simulated pairwise comparisons, then exact RLHF vs DPO on a 72-caption captioning policy, across KL penalties.
+* `08-02` Reward hacking: a small labeller bias becomes a reward-model bias; true utility peaks and then falls with optimisation pressure while the proxy stays high; DPO inherits the same bias.
+* `08-03` RL with verifiable rewards on two-digit addition: REINFORCE, batch baseline and GRPO group baselines; RL vs supervised learning with all answers; pass@k to test "sharpening vs new ability".
+* `08-04` Explaining a multimodal model: gradient × input, integrated gradients (with completeness check) and modality ablation with two baselines; where they disagree, and the weight-randomisation sanity check.
 
 ### 09 · Interactive agents (sessions 10.1, 12.2) · depth
 * `09-01` A vision-language-action toy: image + instruction → action in a gridworld.
