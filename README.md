@@ -37,7 +37,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **09 Interactive agents** | 10.1, 12.2 | ✅ built (3 notebooks) |
 | **10 Cross-modal transfer** | 10.2 | ✅ built (3 notebooks) |
 | 11 Applications | 11.1–13.2 | proposed |
-| 12 Self-evolving AI, new senses | 14.1, 14.2 | proposed |
+| **12 Self-evolving AI, new senses** | 14.1, 14.2 | ✅ built (3 notebooks) |
 
 ### Module 01 · Core challenges, research method and datasets (built)
 
@@ -134,6 +134,14 @@ A gridworld vision-language-action agent (picture + instruction → action), reu
 | 02 | [Pseudo-labels across modalities](course/10-cross-modal-transfer/02_pseudo_labels.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/02_pseudo_labels.ipynb) | self-training never helps; co-training breaks a colour shortcut only the image sees (4/4 seeds) but is fragile when both modalities share the shortcut (3/4) | ~3.5 min |
 | 03 | [Multitask and negative transfer](course/10-cross-modal-transfer/03_multitask_negative_transfer.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/03_multitask_negative_transfer.ipynb) | a shared trunk and head transfer nothing across unpaired modalities; a dataset with a different labelling convention collapses a task, and the gradient cosine (−0.90) flags it | ~2 min |
 
+### Module 12 · Self-evolving AI and new senses (built)
+
+| # | Notebook | What you'll see | CPU time |
+|---|---|---|---|
+| 01 | [Continual learning](course/12-self-evolving-new-senses/01_continual_learning.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/12-self-evolving-new-senses/01_continual_learning.ipynb) | class-incremental fine-tuning forgets old classes completely, mostly in the head; replay with 90 examples recovers 0.96; EWC works only task-incrementally and only with λ ≥ 1e4 | ~2 min |
+| 02 | [Evolutionary search loop](course/12-self-evolving-new-senses/02_evolutionary_search.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/12-self-evolving-new-senses/02_evolutionary_search.ipynb) | AlphaEvolve's loop without the LLM: selection beats random search on the evaluator but programs bloat and diverge off the evaluator's points; widening the evaluator cuts true error ~50× | ~2 min |
+| 03 | [New senses: smell and touch](course/12-self-evolving-new-senses/03_new_senses.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/12-self-evolving-new-senses/03_new_senses.ipynb) | smell as a set (Deep Sets 0.94 vs 0.53–0.82, robust to order and bigger mixtures); touch as space-time pressure maps (only 3-D conv with global pooling transfers across the pad) | ~1 min |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -156,6 +164,7 @@ course/
   08-reasoning-rl-explainability/    built
   09-interactive-agents/             built
   10-cross-modal-transfer/           built
+  12-self-evolving-new-senses/       built
 requirements.txt
 ```
 
