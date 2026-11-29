@@ -30,7 +30,7 @@ The notebooks follow the topics of MIT MAS.S60 / 6.S985 **How to AI (Almost) Any
 | **07 Multimodal generation** | 6.1, 6.2 | ✅ built (4 notebooks) |
 | **08 Reasoning, RL, explainability** | 9.1, 9.2 | ✅ built (4 notebooks) |
 | **09 Interactive agents** | 10.1, 12.2 | ✅ built (3 notebooks) |
-| 10 Cross-modal transfer | 10.2 | proposed |
+| **10 Cross-modal transfer** | 10.2 | ✅ built (3 notebooks) |
 | 11 Applications | 11.1–13.2 | proposed |
 | 12 Self-evolving AI, new senses | 14.1, 14.2 | proposed |
 
@@ -121,6 +121,14 @@ A gridworld vision-language-action agent (picture + instruction → action), reu
 | 02 | [Search for agents](course/09-interactive-agents/02_search_for_agents.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/09-interactive-agents/02_search_for_agents.ipynb) | lookahead with a learned value lifts success from 0.49 to 0.86; deeper search adds nothing because the stop decision, not the search, is the bottleneck | ~3 min |
 | 03 | [Evaluating agents](course/09-interactive-agents/03_evaluating_agents.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/09-interactive-agents/03_evaluating_agents.ipynb) | step budget, train–test leakage, lenient checkers and sample size: leakage inflates the score most; 20 tasks cannot separate two agents 0.06 apart | ~2 min |
 
+### Module 10 · Cross-modal transfer (built)
+
+| # | Notebook | What you'll see | CPU time |
+|---|---|---|---|
+| 01 | [Co-learning](course/10-cross-modal-transfer/01_co_learning.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/01_co_learning.ipynb) | an image teacher lifts a 12-label signal model from 0.37 to 0.78 on shape via paired data, but hurts on material (which only the signal sees); a task-level teacher check guards against it | ~2 min |
+| 02 | [Pseudo-labels across modalities](course/10-cross-modal-transfer/02_pseudo_labels.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/02_pseudo_labels.ipynb) | self-training never helps; co-training breaks a colour shortcut only the image sees (4/4 seeds) but is fragile when both modalities share the shortcut (3/4) | ~3.5 min |
+| 03 | [Multitask and negative transfer](course/10-cross-modal-transfer/03_multitask_negative_transfer.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/03_multitask_negative_transfer.ipynb) | a shared trunk and head transfer nothing across unpaired modalities; a dataset with a different labelling convention collapses a task, and the gradient cosine (−0.90) flags it | ~2 min |
+
 ## Honest caveats
 
 * **Toy data proves mechanisms, not performance.** The fusion module shows *what a fusion operator can represent*; it says little about which method wins on real data. Several notebooks show the lecture's claim failing or weakening when you test it (for example, "early fusion has more parameters" in 02 and "explicit products need less data" in 03).
@@ -142,6 +150,7 @@ course/
   07-generation/                     built
   08-reasoning-rl-explainability/    built
   09-interactive-agents/             built
+  10-cross-modal-transfer/           built
 requirements.txt
 ```
 

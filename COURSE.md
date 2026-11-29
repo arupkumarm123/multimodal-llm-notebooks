@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 09 are built (core path complete, plus 08 and 09). Next: 10 and 12, the `04` additions, with 11 last.
+**Status:** modules 01 to 10 are built (core path complete, plus 08, 09 and 10). Next: 12, the `04` additions, with 11 last.
 
 ## Design rules for every notebook
 
@@ -106,10 +106,10 @@ Notebooks:
 * `09-02` Search for agents: greedy policy vs depth-limited lookahead with a learned value, success vs model calls, and a noisy-oracle study showing the stop decision is the bottleneck.
 * `09-03` Evaluating agents: success vs step budget for two agents, train–test leakage, lenient success checkers, and how many tasks are needed to separate two agents (paired bootstrap, seed variance).
 
-### 10 · Cross-modal transfer (session 10.2) · depth
-* `10-01` Co-learning: a high-resource modality helps a low-resource one (shared encoder vs separate).
-* `10-02` Self-training and pseudo-labels across modalities, and when they amplify errors.
-* `10-03` Multitask over many modalities: negative transfer and how to detect it.
+### 10 · Cross-modal transfer (session 10.2) · depth · ✅ built
+* `10-01` Co-learning: an image teacher helps a signal model with 12–90 labels through paired data (distillation, and contrastive pretraining with no labels); transfer fails, and hurts, on information only the signal has; per-scene vs task-level guards.
+* `10-02` Self-training vs co-training across modalities, with a shortcut only one view sees and a shortcut both views share; pseudo-label accuracy and agreement as diagnostics.
+* `10-03` Multitask over modalities: alone-vs-together comparison (no transfer without pairing), a planted label-convention conflict, and gradient cosine as a cheap detector.
 
 ### 11 · Applications (sessions 11.1–13.2) · optional
 * `11-01` Multisensor fusion with a Kalman filter vs a learned fusion model (manufacturing, autonomous vehicles).
