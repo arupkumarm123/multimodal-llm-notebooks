@@ -38,7 +38,7 @@ To study this alongside Stanford CS336 and other resources, see the **[study roa
 | **08 Reasoning, RL, explainability** | 9.1, 9.2 | ✅ built (4 notebooks) |
 | **09 Interactive agents** | 10.1, 12.2 | ✅ built (3 notebooks) |
 | **10 Cross-modal transfer** | 10.2 | ✅ built (3 notebooks) |
-| 11 Applications | 11.1–13.2 | proposed |
+| **11 Applications** | 11.1–13.2 | ✅ built (3 notebooks) |
 | **12 Self-evolving AI, new senses** | 14.1, 14.2 | ✅ built (3 notebooks) |
 
 ### Module 01 · Core challenges, research method and datasets (built)
@@ -138,6 +138,16 @@ A gridworld vision-language-action agent (picture + instruction → action), reu
 | 02 | [Pseudo-labels across modalities](course/10-cross-modal-transfer/02_pseudo_labels.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/02_pseudo_labels.ipynb) | self-training never helps; co-training breaks a colour shortcut only the image sees (4/4 seeds) but is fragile when both modalities share the shortcut (3/4) | ~3.5 min |
 | 03 | [Multitask and negative transfer](course/10-cross-modal-transfer/03_multitask_negative_transfer.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/10-cross-modal-transfer/03_multitask_negative_transfer.ipynb) | a shared trunk and head transfer nothing across unpaired modalities; a dataset with a different labelling convention collapses a task, and the gradient cosine (−0.90) flags it | ~2 min |
 
+### Module 11 · Applications (built)
+
+No lecture materials are public for these sessions, so the topics are my own choice, matched to the session titles (manufacturing, prescriptive modelling, cities, transportation).
+
+| # | Notebook | What you'll see | CPU time |
+|---|---|---|---|
+| 01 | [Kalman filter vs learned fusion](course/11-applications/01_kalman_vs_learned_fusion.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/11-applications/01_kalman_vs_learned_fusion.ipynb) | GPS + accelerometer: the Kalman filter (3.6 m) needs no data; a GRU needs ~2,000 drives to get close (4.8 m) and degrades more on longer tunnels; a known sensor change is a one-number fix in the filter | ~3 min |
+| 02 | [City traffic nowcasting](course/11-applications/02_city_traffic_nowcast.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/11-applications/02_city_traffic_nowcast.ipynb) | fill in speeds where no sensor is: interpolate anomalies, not speeds; a CNN trained only on hidden readings beats interpolation and survives sensor-layout changes; unseen incidents stay unseen | ~2 min |
+| 03 | [From predictions to decisions](course/11-applications/03_decisions_from_predictions.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/11-applications/03_decisions_from_predictions.ipynb) | newsvendor: decision-focused training beats predict-then-optimise under a wrong model, ties under a right one, loses when costs change; maintenance logs: naive analysis gets the sign wrong, adjustment works only if the log holds the reason for each decision | ~1 min |
+
 ### Module 12 · Self-evolving AI and new senses (built)
 
 | # | Notebook | What you'll see | CPU time |
@@ -168,6 +178,7 @@ course/
   08-reasoning-rl-explainability/    built
   09-interactive-agents/             built
   10-cross-modal-transfer/           built
+  11-applications/                   built
   12-self-evolving-new-senses/       built
 requirements.txt
 ```

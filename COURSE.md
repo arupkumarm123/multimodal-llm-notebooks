@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 10 and 12 are built, including the `04` additions. Remaining: 11 (applications).
+**Status:** modules 01 to 12 are built, including the `04` additions. Module 00 (training toolkit) is still only proposed.
 
 ## Design rules for every notebook
 
@@ -112,10 +112,11 @@ Notebooks:
 * `10-02` Self-training vs co-training across modalities, with a shortcut only one view sees and a shortcut both views share; pseudo-label accuracy and agreement as diagnostics.
 * `10-03` Multitask over modalities: alone-vs-together comparison (no transfer without pairing), a planted label-convention conflict, and gradient cosine as a cheap detector.
 
-### 11 · Applications (sessions 11.1–13.2) · optional
-* `11-01` Multisensor fusion with a Kalman filter vs a learned fusion model (manufacturing, autonomous vehicles).
-* `11-02` Spatio-temporal fusion on a simulated city grid.
-* `11-03` Predict-then-optimise vs decision-focused learning, and a counterfactual-reasoning toy (prescriptive modeling).
+### 11 · Applications (sessions 11.1–13.2) · optional · ✅ built
+No public materials exist for these sessions, so the topics are my own choice and each notebook says so.
+* `11-01` Multisensor fusion: GPS + accelerometer with a Kalman filter vs a GRU (data needed, behaviour under sensor and route changes, the one-number fix for a known change).
+* `11-02` City traffic nowcasting on a grid: history, interpolation of speeds vs of anomalies, a CNN trained self-supervised on hidden readings vs an oracle CNN; incidents, rain, road type and sensor-network changes.
+* `11-03` Prescriptive modelling: newsvendor ordering with predict-then-optimise vs decision-focused training (wrong model, right model, changed costs), and a confounded preventive-maintenance log analysed naively, with adjustment, and against a small randomised trial.
 
 ### 12 · Self-evolving AI and new senses (sessions 14.1, 14.2) · depth · ✅ built
 * `12-01` Continual learning: class- vs task-incremental forgetting, replay (buffer-size sweep) and EWC (strength sweep), and a linear probe showing the forgetting is mostly in the head.
