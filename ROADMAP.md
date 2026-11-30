@@ -10,7 +10,7 @@ All links were checked on 2026-11-29. Hour figures are **rough estimates for sel
 
 | Area | Covered here (toy scale) | Missing, and where to get it |
 |---|---|---|
-| Neural-net and training basics | assumed | Karpathy's Zero to Hero (phase 0); module 00 is not built |
+| Neural-net and training basics | 00 (PyTorch tutorial with checked exercises) | more depth and video walkthroughs: Karpathy's Zero to Hero (phase 0) |
 | Transformers and attention | 03 | building a real, efficient LM: CS336 A1 |
 | Tokenization | not covered | CS336 A1 (BPE); Zero to Hero's tokenizer lecture |
 | Fusion, alignment, cross-modal transfer | 04, 05, 10 | nothing at real scale; the capstone re-tests these on a real model |
@@ -30,7 +30,7 @@ Phases follow topic dependencies, not difficulty. CS336 runs underneath most of 
 
 Skip this if you can write a causal self-attention block and a training loop in PyTorch without looking anything up.
 
-* **[Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html)** (Andrej Karpathy; [code](https://github.com/karpathy/nn-zero-to-hero)). About 14 hours of video, from micrograd to GPT and the GPT tokenizer; plan on two to three times that to code along. The "Activations & Gradients, BatchNorm" lecture stands in for this repo's unbuilt module 00 (training diagnostics).
+* **[Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html)** (Andrej Karpathy; [code](https://github.com/karpathy/nn-zero-to-hero)). About 14 hours of video, from micrograd to GPT and the GPT tokenizer; plan on two to three times that to code along. Its "Activations & Gradients, BatchNorm" lecture pairs well with this repo's module 00 (notebooks 00-04 and 00-07 cover the same diagnostics as exercises).
 * For the maths, keep one textbook at hand rather than reading it cover to cover: **[Understanding Deep Learning](https://udlbook.github.io/udlbook/)** (Simon J. D. Prince, free PDF and notebooks) or **[Deep Learning: Foundations and Concepts](https://www.bishopbook.com/)** (Christopher Bishop and Hugh Bishop).
 
 ### Phase 1 · Representations and the transformer (≈ 80–110 h)

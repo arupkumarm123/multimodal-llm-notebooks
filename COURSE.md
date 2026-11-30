@@ -4,7 +4,7 @@ A notebook course built on the topics of **MIT MAS.S60 / 6.S985 "How to AI (Almo
 
 This is a **companion course, not a copy**. The lectures supply the topics and readings; the notebooks are original experiments that let you see each idea work, and fail, on data small enough to run on a laptop CPU.
 
-**Status:** modules 01 to 12 are built, including the `04` additions. Module 00 (training toolkit) is still only proposed.
+**Status:** modules 00 to 12 are all built, including the `04` additions.
 
 ## Design rules for every notebook
 
@@ -37,8 +37,19 @@ This is a **companion course, not a copy**. The lectures supply the topics and r
 
 Priority tags: **core** = central to understanding multimodal LLMs; **depth** = valuable but can come later; **optional** = thin source material or far from the core.
 
-### 00 · Training toolkit (session 2.1) · optional
-* `00-01` A training recipe in practice: overfit one batch, learning-rate sweeps, loss-curve pathologies (Karpathy's recipe, on a toy task).
+### 00 · A thorough PyTorch tutorial (session 2.1) · core for anyone new to PyTorch · ✅ built
+
+Expanded from the one proposed notebook into a full exercise-driven module (Arup asked for a thorough PyTorch tutorial where he writes the core code himself). Exercises are empty functions with automatic checks (`ptcheck.py`); reference solutions are separate (`solutions/`); `test_exercises.py` verifies that each check rejects realistic wrong answers.
+
+* `00-01` Tensors, shapes, broadcasting and einsum (attention written with einsum).
+* `00-02` Autograd from scratch (a micrograd-style engine checked step by step against PyTorch).
+* `00-03` Backprop by hand (linear, softmax-CE, LayerNorm, a whole MLP), custom `autograd.Function`, Hessian-vector products, hooks, per-sample gradients.
+* `00-04` Modules, initialisation and optimisers (SGD with momentum and AdamW written to match `torch.optim`).
+* `00-05` Data pipelines and training loops (MLP, CNN and a small GPT trained by one hand-written loop; exact checkpoint resumption).
+* `00-06` Devices (CPU / MPS / CUDA), precision (bf16, fp16, loss scaling), memory, accumulation, checkpointing, `torch.compile`, profiling.
+* `00-07` Karpathy's recipe and seven debugging drills.
+
+**Critical notes this module raises:** PyTorch's AdamW couples weight decay to the learning rate, unlike the paper; mixed precision does not reduce optimiser memory; PyTorch's default `nn.Linear` init is neither Xavier nor Kaiming; gradient accumulation is not exact with BatchNorm; a "complete" checkpoint missed the DataLoader's own generator; `torch.compile` and bfloat16 speed-ups are hardware-specific and are measured, not assumed.
 
 ### 01 · Core challenges, research method and datasets (sessions 1.1, 1.2) · core · ✅ built
 

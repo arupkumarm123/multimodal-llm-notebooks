@@ -27,7 +27,7 @@ To study this alongside Stanford CS336 and other resources, see the **[study roa
 
 | Module | Sessions | Status |
 |---|---|---|
-| 00 Training toolkit | 2.1 | proposed |
+| **00 PyTorch tutorial (training toolkit)** | 2.1 | ✅ built (7 notebooks, 38 checked exercises) |
 | **01 Challenges, research method (bottom-up vs top-down), datasets** | 1.1, 1.2 | ✅ built (8 notebooks) |
 | **02 Heterogeneity** | 2.2 | ✅ built (2 notebooks) |
 | **03 Sequences and attention** | 2.2 | ✅ built (2 notebooks) |
@@ -40,6 +40,20 @@ To study this alongside Stanford CS336 and other resources, see the **[study roa
 | **10 Cross-modal transfer** | 10.2 | ✅ built (3 notebooks) |
 | **11 Applications** | 11.1–13.2 | ✅ built (3 notebooks) |
 | **12 Self-evolving AI, new senses** | 14.1, 14.2 | ✅ built (3 notebooks) |
+
+### Module 00 · A thorough PyTorch tutorial (built)
+
+Stands in for session 2.1. Exercise-driven: you write the core code (autograd, backward passes, optimisers, the training loop, attention) and an automatic checker verifies it; reference solutions are kept separate. See the [module README](course/00-pytorch-toolkit/README.md) for how the exercises work and time estimates.
+
+| # | Notebook | What you will see | Runtime (CPU) |
+|---|---|---|---|
+| 01 | [Tensors, shapes, broadcasting and einsum](course/00-pytorch-toolkit/01_tensors_shapes_broadcasting_einsum.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/01_tensors_shapes_broadcasting_einsum.ipynb) | storage + strides; views vs copies; float32 limits; the (N,1) vs (N,) bug; catastrophic cancellation; attention and patchify with einsum/reshape | ~10 s |
+| 02 | [Autograd from scratch](course/00-pytorch-toolkit/02_autograd_from_scratch.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/02_autograd_from_scratch.ipynb) | a scalar autograd engine trains the same MLP as PyTorch to 2e-16; the eps U-curve for finite differences; PyTorch's graph opened up; jacrev vs jacfwd | ~10 s |
+| 03 | [Backprop by hand, custom functions, autograd tools](course/00-pytorch-toolkit/03_backprop_by_hand_and_autograd_tools.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/03_backprop_by_hand_and_autograd_tools.ipynb) | hand-derived backward trains a spiral classifier identically to autograd; straight-through estimator; Hessian-vector products and the 2/λ edge of stability; hooks, version counter, vmap per-sample gradients | ~10 s |
+| 04 | [Modules, initialisation and optimisers](course/00-pytorch-toolkit/04_modules_init_optimizers.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/04_modules_init_optimizers.ipynb) | how modules register parameters (and the Python-list bug); train/eval; only Kaiming trains a 20-layer ReLU net; SGD/momentum/Adam paths on a valley; warmup-cosine; no-decay groups | ~10 s |
+| 05 | [Data pipelines and training loops](course/00-pytorch-toolkit/05_data_pipelines_and_training_loops.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/05_data_pipelines_and_training_loops.ipynb) | Dataset/DataLoader, padding and weighted sampling; one loop trains an MLP, a CNN and a small GPT (which sorts digits at 0.996 and fails on repeated digits at 0.18); bit-exact resumption needs the loader's generator too; early stopping | ~30 s |
+| 06 | [Devices, precision and performance](course/00-pytorch-toolkit/06_devices_precision_performance.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/06_devices_precision_performance.ipynb) | timing async devices; float16 vs bfloat16; loss scaling; 16 bytes/param with AdamW either way; activation checkpointing 9× less memory for ~1.3–1.6× time; accumulation breaks with BatchNorm; torch.compile measured (not faster here); profiler | ~15 s |
+| 07 | [Debugging drills and a training recipe](course/00-pytorch-toolkit/07_debugging_drills_and_training_recipe.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arupkumarm123/multimodal-llm-notebooks/blob/main/course/00-pytorch-toolkit/07_debugging_drills_and_training_recipe.ipynb) | initial-loss check, zero-input baseline, over-fit one batch, learning-rate range test, loss-curve shapes, update-to-weight ratios (a dead ReLU net shows up there); seven buggy training loops to diagnose from their symptoms | ~15 s |
 
 ### Module 01 · Core challenges, research method and datasets (built)
 
@@ -168,6 +182,7 @@ No lecture materials are public for these sessions, so the topics are my own cho
 COURSE.md                            full module plan
 course/
   common/                            shared toy world + helpers (embedded into each notebook's setup cell)
+  00-pytorch-toolkit/                built (exercises + checker + solutions)
   01-foundations-research-datasets/  built
   02-heterogeneity/                  built
   03-sequences-attention/            built
